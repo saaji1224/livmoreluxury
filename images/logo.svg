@@ -1,0 +1,58 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 600 220"
+     role="img"
+     aria-labelledby="logoTitle">
+
+    <title id="logoTitle">livmore luxury</title>
+
+    <defs>
+        <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E5D0A0"/>
+            <stop offset="50%" stop-color="#B99758"/>
+            <stop offset="100%" stop-color="#E8D4A8"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Architectural emblem -->
+    <g fill="none"
+       stroke="url(#gold)"
+       stroke-width="2">
+
+        <path d="M245 105 V62 A55 55 0 0 1 355 62 V105"/>
+        <path d="M260 105 V66 A40 40 0 0 1 340 66 V105"/>
+        <path d="M245 105 H355"/>
+
+    </g>
+
+    <!-- Monogram -->
+    <text x="300"
+          y="94"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="49"
+          fill="url(#gold)">L</text>
+
+    <!-- Brand name -->
+    <text x="300"
+          y="151"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="43"
+          letter-spacing="3"
+          fill="#F5F0E6">livmore</text>
+
+    <text x="300"
+          y="181"
+          text-anchor="middle"
+          font-family="Arial, sans-serif"
+          font-size="18"
+          letter-spacing="10"
+          fill="url(#gold)">LUXURY</text>
+
+    <!-- Divider -->
+    <path d="M205 198 H395"
+          stroke="url(#gold)"
+          stroke-width="1"/>
+
+</svg>

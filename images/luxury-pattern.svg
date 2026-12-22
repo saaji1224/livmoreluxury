@@ -1,0 +1,30 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 200 200">
+
+    <defs>
+        <pattern id="luxury"
+                 width="50"
+                 height="50"
+                 patternUnits="userSpaceOnUse">
+
+            <path d="M25 0 L50 25 L25 50 L0 25 Z"
+                  fill="none"
+                  stroke="#C6A66B"
+                  stroke-width="0.6"
+                  opacity="0.35"/>
+
+            <circle cx="25"
+                    cy="25"
+                    r="2"
+                    fill="#C6A66B"
+                    opacity="0.4"/>
+
+        </pattern>
+    </defs>
+
+    <rect width="200"
+          height="200"
+          fill="url(#luxury)"/>
+
+</svg>
