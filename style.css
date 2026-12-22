@@ -1431,3 +1431,49 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================
+   LIVMORE LUXURY — ACCESSIBILITY ADDITIONS
+   Add these rules at the bottom of style.css
+   ========================================= */
+
+/* Clear keyboard focus for links, buttons and form controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Keep the mobile navigation above page content */
+@media (max-width: 760px) {
+  .main-nav {
+    z-index: 1001;
+  }
+
+  .menu-toggle {
+    position: relative;
+  }
+
+  .main-nav a {
+    display: block;
+  }
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
