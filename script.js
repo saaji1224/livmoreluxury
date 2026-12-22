@@ -1,198 +1,128 @@
-
 /* =========================================
-   LIVMORE LUXURY - JAVASCRIPT
-========================================= */
+   LIVMORE LUXURY — WEBSITE INTERACTIONS
+   ========================================= */
 
-// BUSINESS CONFIGURATION
-// Replace this with the actual WhatsApp number.
-// Use country code, without +, spaces or dashes.
-// Example format for India: 919876543210
+/*
+  IMPORTANT:
+  Use the business's approved WhatsApp number.
+  Format: country code + number, without +, spaces or dashes.
+*/
 
-const WHATSAPP_NUMBER = "+91 9133933179";
+const WHATSAPP_NUMBER = "917659855099";
 
 
-// =========================================
-// MOBILE NAVIGATION
-// =========================================
+/* Mobile navigation */
 
 const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const mainNav = document.getElementById("mainNav");
 
-menuToggle.addEventListener("click", function () {
+function closeMenu() {
+  if (!menuToggle || !mainNav) return;
 
-    const isOpen = navLinks.classList.toggle("active");
+  menuToggle.classList.remove("active");
+  mainNav.classList.remove("open");
+  document.body.classList.remove("menu-open");
+
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open navigation");
+}
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+
+    menuToggle.classList.toggle("active", isOpen);
+    document.body.classList.toggle("menu-open", isOpen);
 
     menuToggle.setAttribute("aria-expanded", String(isOpen));
-
     menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
     );
+  });
 
-});
+  mainNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
 
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
 
-// Close menu when a navigation link is clicked
-
-document.querySelectorAll(".nav-links a").forEach(function (link) {
-
-    link.addEventListener("click", function () {
-
-        navLinks.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-
-    });
-
-});
-
-
-// =========================================
-// AUTOMATIC COPYRIGHT YEAR
-// =========================================
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-
-// =========================================
-// WHATSAPP LINK CONFIGURATION
-// =========================================
-
-function getWhatsAppURL(message) {
-
-    if (WHATSAPP_NUMBER.includes("YOURNUMBER")) {
-        return null;
-    }
-
-    return (
-        "https://wa.me/" +
-        WHATSAPP_NUMBER +
-        "?text=" +
-        encodeURIComponent(message)
-    );
-
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) closeMenu();
+  });
 }
 
 
-// Floating WhatsApp button
+/* Dynamic footer year */
 
-const whatsappFloat = document.getElementById("whatsappFloat");
+const yearElement = document.getElementById("year");
 
-const defaultMessage =
-    "Hello livmore luxury! I would like to know more about your services.";
-
-const floatingWhatsAppURL = getWhatsAppURL(defaultMessage);
-
-if (floatingWhatsAppURL) {
-
-    whatsappFloat.href = floatingWhatsAppURL;
-
-} else {
-
-    whatsappFloat.href = "#contact";
-
-    whatsappFloat.addEventListener("click", function (event) {
-
-        event.preventDefault();
-
-        alert("Please configure the WhatsApp number in script.js first.");
-
-    });
-
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
 }
 
 
-// Contact section WhatsApp link
-
-const contactWhatsApp = document.getElementById("contactWhatsApp");
-
-if (floatingWhatsAppURL) {
-
-    contactWhatsApp.href = floatingWhatsAppURL;
-
-} else {
-
-    contactWhatsApp.href = "#contact";
-
-    contactWhatsApp.addEventListener("click", function (event) {
-
-        event.preventDefault();
-
-        alert("Please configure the WhatsApp number in script.js first.");
-
-    });
-
-}
-
-
-// =========================================
-// CONTACT FORM
-// =========================================
+/* Contact form -> WhatsApp */
 
 const contactForm = document.getElementById("contactForm");
 
-contactForm.addEventListener("submit", function (event) {
-
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    // Get form values
-
     const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
     const phone = document.getElementById("phone").value.trim();
     const service = document.getElementById("service").value;
     const message = document.getElementById("message").value.trim();
 
-
-    // Basic validation
-
-    if (!name || !email || !phone || !service || !message) {
-
-        alert("Please complete all fields before submitting.");
-        return;
-
+    if (!name || !phone || !service) {
+      alert("Please fill in your name, phone number and service.");
+      return;
     }
 
+    const digitsOnly = phone.replace(/\D/g, "");
 
-    // Create WhatsApp enquiry message
-
-    const whatsappMessage =
-        "Hello livmore luxury!\n\n" +
-
-        "I would like to enquire about your services.\n\n" +
-
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n" +
-        "Phone: " + phone + "\n" +
-        "Service: " + service + "\n" +
-        "Project Details: " + message + "\n\n" +
-
-        "Thank you!";
-
-
-    // Generate WhatsApp URL
-
-    const whatsappURL = getWhatsAppURL(whatsappMessage);
-
-
-    if (!whatsappURL) {
-
-        alert(
-            "Please add the business WhatsApp number in script.js before using the enquiry form."
-        );
-
-        return;
-
+    if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+      alert("Please enter a valid phone number.");
+      return;
     }
 
+    const whatsappMessage = [
+      "Hello Livmore Luxury!",
+      "",
+      "I would like to enquire about a project.",
+      "",
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Service: ${service}`,
+      `Project details: ${message || "Not provided"}`,
+      "",
+      "Please contact me to discuss further.",
+    ].join("\n");
 
-    // Open WhatsApp with enquiry details
+    const whatsappURL =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
-    window.open(
-        whatsappURL,
-        "_blank",
-        "noopener,noreferrer"
-    );
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  });
+}
 
+
+/* Close menu if user clicks outside navigation */
+
+document.addEventListener("click", (event) => {
+  if (!mainNav || !menuToggle) return;
+
+  const clickedInsideNav = mainNav.contains(event.target);
+  const clickedToggle = menuToggle.contains(event.target);
+
+  if (
+    mainNav.classList.contains("open") &&
+    !clickedInsideNav &&
+    !clickedToggle
+  ) {
+    closeMenu();
+  }
 });
