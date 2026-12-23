@@ -1477,3 +1477,163 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =================================
+   WHY CHOOSE LIVMORE LUXURY
+================================= */
+
+.why-livmore {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 110px 5%;
+  background:
+    linear-gradient(rgba(15, 16, 14, 0.78), rgba(15, 16, 14, 0.88)),
+    url("images/why-livmore.svg") center/cover no-repeat;
+}
+
+.why-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.why-heading {
+  max-width: 760px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.why-heading .section-eyebrow {
+  color: #d0b27a;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.why-heading h2 {
+  margin: 18px 0;
+  color: #e6c991;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 500;
+}
+
+.why-heading p {
+  color: #e4e0d8;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.why-card {
+  min-height: 190px;
+  padding: 28px 20px;
+  border: 1px solid rgba(218, 193, 146, 0.22);
+  border-radius: 17px;
+  background: rgba(20, 20, 19, 0.88);
+  text-align: center;
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.why-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.13);
+  color: #e3c68f;
+  font-size: 27px;
+}
+
+.why-card h3 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.why-card p {
+  margin: 0;
+  color: #c6c2bb;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.why-card:hover {
+  transform: translateY(-9px);
+  border-color: #c9a96f;
+  background: rgba(39, 36, 29, 0.97);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.why-card-featured {
+  background: linear-gradient(135deg, #b68b4d, #d4b47c);
+  border-color: #e0c28d;
+}
+
+.why-card-featured .why-icon {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.why-card-featured h3,
+.why-card-featured p {
+  color: #fff;
+}
+
+.why-card-featured:hover {
+  background: linear-gradient(135deg, #c39a5d, #e0c28d);
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .why-livmore {
+    padding: 75px 6%;
+  }
+
+  .why-heading {
+    margin-bottom: 38px;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .why-card {
+    min-height: auto;
+    padding: 25px 18px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .why-card {
+    transition: none;
+  }
+
+  .why-card:hover {
+    transform: none;
+  }
+}
