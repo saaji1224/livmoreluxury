@@ -1637,3 +1637,198 @@ textarea:focus-visible {
     transform: none;
   }
 }
+
+
+
+/* =================================
+   OUR COMMITMENT SECTION
+================================= */
+
+.commitment-section {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 6%;
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(255,255,255,.12),
+      transparent 35%
+    ),
+    linear-gradient(
+      125deg,
+      #98703b 0%,
+      #b48646 48%,
+      #9a703d 100%
+    );
+}
+
+.commitment-container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.commitment-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.commitment-heading > span {
+  color: #f0d9ad;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+.commitment-heading h2 {
+  margin: 15px 0;
+  color: #fffaf0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 500;
+}
+
+.commitment-heading p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #f5e9d5;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.commitment-list {
+  display: grid;
+  gap: 18px;
+}
+
+.commitment-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 30px 32px;
+  min-height: 145px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 15px;
+  background: rgba(255,255,255,.10);
+  backdrop-filter: blur(12px);
+  transition:
+    transform .35s ease,
+    background .35s ease,
+    border-color .35s ease;
+}
+
+.commitment-card:hover {
+  transform: translateX(8px);
+  background: rgba(255,255,255,.17);
+  border-color: rgba(255,255,255,.55);
+}
+
+.commitment-number {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 50%;
+  color: #fff5df;
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+}
+
+.commitment-card h3 {
+  margin: 0 0 9px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.commitment-card p {
+  margin: 0;
+  max-width: 680px;
+  color: #f5e8d5;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.commitment-symbol {
+  margin-left: auto;
+  color: #f0d4a0;
+  font-size: 35px;
+  opacity: .85;
+}
+
+.commitment-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.commitment-footer span {
+  width: 55px;
+  height: 1px;
+  background: #e9cf9e;
+}
+
+.commitment-footer p {
+  color: #f6e4c5;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .commitment-section {
+    padding: 75px 6%;
+  }
+
+  .commitment-heading {
+    margin-bottom: 35px;
+  }
+
+  .commitment-card {
+    gap: 15px;
+    padding: 22px 17px;
+  }
+
+  .commitment-number {
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+  }
+
+  .commitment-card h3 {
+    font-size: 17px;
+  }
+
+  .commitment-card p {
+    font-size: 13px;
+  }
+
+  .commitment-symbol {
+    display: none;
+  }
+
+  .commitment-footer {
+    gap: 10px;
+  }
+
+  .commitment-footer p {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .commitment-card {
+    transition: none;
+  }
+
+  .commitment-card:hover {
+    transform: none;
+  }
+}
