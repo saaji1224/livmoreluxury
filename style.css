@@ -1641,11 +1641,8 @@ textarea:focus-visible {
 
 
 /* =================================
-   OUR COMMITMENT SECTION
+   OUR COMMITMENT — DARK OLIVE LUXURY
 ================================= */
-
-
-/* OUR COMMITMENT — LUXURY EDITORIAL */
 
 .commitment-section {
   padding: 55px 24px;
@@ -1654,31 +1651,99 @@ textarea:focus-visible {
   overflow: hidden;
 }
 
+.commitment-inner {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.commitment-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
 .commitment-heading > span {
   color: #c9a970;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
 }
 
 .commitment-heading h2 {
   color: #f2efe6;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 400;
+  margin: 10px 0;
 }
 
 .commitment-heading p {
+  max-width: 540px;
+  margin: auto;
   color: #adb0a3;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.commitment-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
 }
 
 .commitment-item {
-  background: #333a2f;
+  padding: 23px 20px;
   border: 1px solid rgba(185, 154, 99, 0.32);
+  border-radius: 5px;
+  background: #333a2f;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .commitment-item:hover {
+  transform: translateY(-4px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
 .commitment-item h3 {
   color: #f2efe6;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0 0 8px;
 }
 
 .commitment-item p {
   color: #adb0a3;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Tablet and mobile */
+@media (max-width: 760px) {
+  .commitment-section {
+    padding: 45px 19px;
+  }
+
+  .commitment-cards {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .commitment-heading {
+    margin-bottom: 25px;
+  }
+
+  .commitment-item {
+    padding: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commitment-item {
+    transition: none;
+  }
+
+  .commitment-item:hover {
+    transform: none;
+  }
 }
