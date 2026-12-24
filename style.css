@@ -1648,108 +1648,37 @@ textarea:focus-visible {
 /* OUR COMMITMENT — LUXURY EDITORIAL */
 
 .commitment-section {
-  padding: 100px 24px;
-  background: #A87532;
+  padding: 55px 24px;
+  background: #2a2f26;
   position: relative;
   overflow: hidden;
 }
 
-.commitment-inner {
-  max-width: 1020px;
-  margin: auto;
-}
-
-.commitment-heading {
-  text-align: center;
-  margin-bottom: 58px;
-}
-
 .commitment-heading > span {
-  color: #F0D8B2;
-  font-size: 10px;
-  letter-spacing: 4px;
-  font-weight: 600;
+  color: #c9a970;
 }
 
 .commitment-heading h2 {
-  color: #fff;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(38px, 5vw, 56px);
-  font-weight: 500;
-  margin: 14px 0;
+  color: #f2efe6;
 }
 
 .commitment-heading p {
-  max-width: 590px;
-  margin: auto;
-  color: #F7EBD9;
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.commitment-cards {
-  display: grid;
-  gap: 18px;
+  color: #adb0a3;
 }
 
 .commitment-item {
-  padding: 30px 32px;
-  border: 1px solid rgba(255,255,255,.28);
-  border-radius: 13px;
-  background: rgba(255,255,255,.12);
-  transition: background .35s ease,
-              border-color .35s ease,
-              transform .35s ease;
+  background: #333a2f;
+  border: 1px solid rgba(185, 154, 99, 0.32);
 }
 
 .commitment-item:hover {
-  background: rgba(255,255,255,.20);
-  border-color: rgba(255,255,255,.65);
-  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
 .commitment-item h3 {
-  color: #fff;
-  font-size: 20px;
-  font-weight: 600;
-  margin: 0 0 10px;
+  color: #f2efe6;
 }
 
 .commitment-item p {
-  color: #F8ECDC;
-  font-size: 15px;
-  line-height: 1.75;
-  margin: 0;
-}
-
-@media (max-width: 600px) {
-  .commitment-section {
-    padding: 72px 20px;
-  }
-
-  .commitment-heading {
-    margin-bottom: 35px;
-  }
-
-  .commitment-item {
-    padding: 23px 20px;
-  }
-
-  .commitment-item h3 {
-    font-size: 18px;
-  }
-
-  .commitment-item p {
-    font-size: 14px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .commitment-item {
-    transition: none;
-  }
-
-  .commitment-item:hover {
-    transform: none;
-  }
+  color: #adb0a3;
 }
